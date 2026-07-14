@@ -1,0 +1,132 @@
+﻿<Window x:Class="InventoryManagementApp.Orders"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:InventoryManagementApp"
+        mc:Ignorable="d"
+        Title="Orders"
+        Height="450"
+        Width="800"
+        Background="#FF981919">
+
+    <Grid>
+
+        <Button x:Name="back"
+        Foreground="White"
+        Click="BackButton_Click"
+        Content="←戻る"
+        HorizontalAlignment="Left"
+        Margin="50,25,0,0"
+        VerticalAlignment="Top"
+        Background="#FF981919"
+        BorderBrush="#FFBEBEBE"
+        Width="65"/>
+
+        <GroupBox Header="注文情報"
+                  HorizontalAlignment="Left"
+                  Height="125"
+                  Margin="50,69,0,0"
+                  VerticalAlignment="Top"
+                  Width="723"
+                  Foreground="White">
+
+            <Grid>
+
+                <TextBlock Text="商品名"
+                           Margin="20,25,0,0"
+                           VerticalAlignment="Top"/>
+
+                <ComboBox x:Name="productComboBox"
+                          Width="150"
+                          Height="25"
+                          Margin="90,20,0,0"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Top"/>
+
+                <TextBlock Text="数量"
+                           Margin="280,25,0,0"
+                           VerticalAlignment="Top"/>
+
+                <TextBox x:Name="quantityTextBox"
+                         Width="100"
+                         Height="25"
+                         Margin="330,20,0,0"
+                         HorizontalAlignment="Left"
+                         VerticalAlignment="Top"/>
+
+                <Button Foreground="White" Content="追加" Margin="500,25,0,0" Width="50" Height="30"
+        HorizontalAlignment="Left" VerticalAlignment="Top"
+        Click="AddOrderButton_Click" Background="#FF63A137"/>
+
+                <Button Foreground="White" Content="更新" Margin="570,25,0,0" Width="50" Height="30"
+        HorizontalAlignment="Left" VerticalAlignment="Top"
+        Click="UpdateOrderButton_Click" Background="#FF0F59BE"/>
+
+                <Button Foreground="White" Content="削除" Margin="640,25,0,0" Width="50" Height="30"
+        HorizontalAlignment="Left" VerticalAlignment="Top"
+        Click="DeleteOrdersButton_Click" Background="#FFDC4646"/>
+
+            </Grid>
+        </GroupBox>
+
+        <TextBox x:Name="searchTextBox"
+         Width="200"
+         Height="30"
+         Margin="50,210,0,0"
+         HorizontalAlignment="Left"
+         VerticalAlignment="Top"/>
+
+        <Button Content="検索"
+        Width="80"
+        Height="30"
+        Margin="260,210,0,0"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        Click="SearchButton_Click"/>
+
+        <Button Content="全表示"
+        Width="80"
+        Height="30"
+        Margin="350,210,0,0"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        Click="ShowAllButton_Click"/>
+
+        <DataGrid x:Name="ordersGrid"
+  Margin="50,255,50,20"
+  SelectionChanged="ordersGrid_SelectionChanged"
+  AutoGenerateColumns="True"
+  Background="White"
+  BorderBrush="#DDDDDD"
+  BorderThickness="1"
+  RowHeight="32"
+  FontSize="14"
+  GridLinesVisibility="Horizontal"
+  HeadersVisibility="Column"
+  AlternatingRowBackground="#FFF3F3F3"
+  CanUserAddRows="False"
+  IsReadOnly="True"
+  Visibility="Collapsed">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#FF333333"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="Height" Value="35"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.CellStyle>
+        </DataGrid>
+        <Image HorizontalAlignment="Left" Height="225" Margin="623,199,0,0" VerticalAlignment="Top" Width="217" Source="/Resources/wink.png"/>
+
+    </Grid>
+</Window>

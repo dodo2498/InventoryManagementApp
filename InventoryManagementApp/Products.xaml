@@ -1,0 +1,125 @@
+﻿<Window x:Class="InventoryManagementApp.Products"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:InventoryManagementApp"
+        mc:Ignorable="d"
+        Title="Products" Height="450" Width="800"
+        Background="#FF981919">
+
+    <Grid>
+        <Button x:Name="back"
+                Foreground="White"
+                Click="BackButton_Click"
+                Content="←戻る"
+                HorizontalAlignment="Left"
+                Margin="50,25,0,0"
+                VerticalAlignment="Top"
+                Background="#FF981919"
+                BorderBrush="#FFBEBEBE"
+                Width="65"/>
+
+        <GroupBox Header="商品情報"
+                  HorizontalAlignment="Left"
+                  Height="125"
+                  Margin="50,69,0,0"
+                  VerticalAlignment="Top"
+                  Width="723"
+                  Foreground="White">
+
+            <Grid>
+                <TextBlock Text="商品名" Margin="20,25,0,0" VerticalAlignment="Top"/>
+                <TextBox x:Name="productNameTextBox" Margin="90,20,0,0" Width="120" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+                <TextBlock Text="カテゴリ" Margin="240,25,0,0" VerticalAlignment="Top"/>
+                <ComboBox x:Name="categoryComboBox"
+                          Margin="320,20,0,0"
+                          Width="120"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Top">
+                    <ComboBoxItem Content="鶏ささみ"/>
+                    <ComboBoxItem Content="鶏むね肉"/>
+                    <ComboBoxItem Content="ソーセージ"/>
+                    <ComboBoxItem Content="高タンパクチャーハン"/>
+                </ComboBox>
+
+                <TextBlock Text="価格" Margin="20,70,0,0" VerticalAlignment="Top"/>
+                <TextBox x:Name="priceTextBox" Margin="90,65,0,0" Width="120" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+                <TextBlock Text="在庫数" Margin="240,70,0,0" VerticalAlignment="Top"/>
+                <TextBox x:Name="stockTextBox" Margin="320,65,0,0" Width="120" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+                <Button Foreground="White" Content="追加" Margin="500,25,0,0" Width="50" Height="30"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Click="AddProductButton_Click" Background="#FF63A137"/>
+
+                <Button Foreground="White" Content="更新" Margin="570,25,0,0" Width="50" Height="30"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Click="UpdateProductButton_Click" Background="#FF0F59BE"/>
+
+                <Button Foreground="White" Content="削除" Margin="640,25,0,0" Width="50" Height="30"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Click="DeleteProductButton_Click" Background="#FFDC4646"/>
+            </Grid>
+        </GroupBox>
+
+        <TextBox x:Name="searchTextBox"
+                 Width="200"
+                 Height="30"
+                 Margin="50,210,0,0"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Top"/>
+
+        <Button Content="検索"
+                Width="80"
+                Height="30"
+                Margin="260,210,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Click="SearchButton_Click"/>
+
+        <Button Content="全表示"
+                Width="80"
+                Height="30"
+                Margin="350,210,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Click="ShowAllButton_Click"/>
+
+        <DataGrid x:Name="productsGrid"
+          Margin="50,255,50,20"
+          SelectionChanged="productsGrid_SelectionChanged"
+          AutoGenerateColumns="True"
+          Background="White"
+          BorderBrush="#DDDDDD"
+          BorderThickness="1"
+          RowHeight="32"
+          FontSize="14"
+          GridLinesVisibility="Horizontal"
+          HeadersVisibility="Column"
+          AlternatingRowBackground="#FFF3F3F3"
+          CanUserAddRows="False"
+          IsReadOnly="True"
+          Visibility="Collapsed">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#FF333333"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="Height" Value="35"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.CellStyle>
+        </DataGrid>
+        <Image HorizontalAlignment="Left" Height="225" Margin="623,199,0,0" VerticalAlignment="Top" Width="217" Source="/Resources/wink.png"/>
+    </Grid>
+</Window>

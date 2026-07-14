@@ -1,0 +1,51 @@
+﻿<Window x:Class="InventoryManagementApp.Dashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:InventoryManagementApp"
+        mc:Ignorable="d"
+        Title="Dashboard" Height="450" Width="800">
+    <Grid Background="#FF981919">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="193.018"/>
+        </Grid.RowDefinitions>
+        <Button x:Name="products" Click="products_click" Content="在庫" HorizontalAlignment="Left" Margin="93,67,0,0" VerticalAlignment="Top" Background="White" FontFamily="Meiryo" FontSize="24" FontWeight="Bold" Height="45" Width="80" Grid.Row="1"/>
+        <Button x:Name="orders" Click="orders_click" Content="注文" HorizontalAlignment="Left" VerticalAlignment="Top" RenderTransformOrigin="1.025,0.331" Background="White" FontFamily="Meiryo" FontWeight="Bold" FontSize="24" Height="45" Width="80" Margin="356,67,0,0" Grid.Row="1" />
+        <Button x:Name="customers" Click="customers_click" Content="顧客" HorizontalAlignment="Left" Margin="615,67,0,0" VerticalAlignment="Top" Background="White" FontFamily="Meiryo" FontSize="24" FontWeight="Bold" Height="45" Width="80" Grid.Row="1"/>
+        <Button x:Name="home" Click="home_click" HorizontalAlignment="Left"
+        Margin="700,10,0,0"
+        VerticalAlignment="Top"
+        Height="40"
+        Width="50" Background="White" BorderBrush="White">
+
+            <Image Source="/Resources/homeButton.jpg"
+           Stretch="Fill"/>
+        </Button>
+        <Image HorizontalAlignment="Left"
+       Height="150"
+       Width="200"
+       Margin="37,102,0,0"
+       VerticalAlignment="Top"
+       Grid.RowSpan="2"
+       Source="/Resources/zaiko.png"
+       Stretch="Fill"/>
+        <Image HorizontalAlignment="Center"
+       Height="150"
+       Width="200"
+       Margin="0,102,0,0"
+       VerticalAlignment="Top"
+       Grid.RowSpan="2"
+       Source="/Resources/orders.png"
+       Stretch="Fill"/>
+        <Image HorizontalAlignment="Left"
+       Height="150"
+       Width="200"
+       Margin="555,102,0,0"
+       VerticalAlignment="Top"
+       Grid.RowSpan="2"
+       Source="/Resources/customers.png"
+       Stretch="Fill"/>
+    </Grid>
+</Window>

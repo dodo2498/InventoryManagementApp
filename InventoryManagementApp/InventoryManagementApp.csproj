@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>wink.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\bodybuilder.jpg" />
+    <None Remove="Resources\bodybuilder2.jpg" />
+    <None Remove="Resources\customers.png" />
+    <None Remove="Resources\homeButton.jpg" />
+    <None Remove="Resources\orders.png" />
+    <None Remove="Resources\sasami.jpg" />
+    <None Remove="Resources\wink.png" />
+    <None Remove="Resources\zaiko.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="wink.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\bodybuilder.jpg" />
+    <Resource Include="Resources\bodybuilder2.jpg" />
+    <Resource Include="Resources\customers.png" />
+    <Resource Include="Resources\homeButton.jpg" />
+    <Resource Include="Resources\orders.png" />
+    <Resource Include="Resources\sasami.jpg" />
+    <Resource Include="Resources\wink.png" />
+    <Resource Include="Resources\zaiko.png" />
+  </ItemGroup>
+
+</Project>
